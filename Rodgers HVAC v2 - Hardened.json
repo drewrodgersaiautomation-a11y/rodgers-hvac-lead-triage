@@ -1,0 +1,792 @@
+{
+  "name": "Rodgers HVAC v2 - Hardened",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-v2",
+        "options": {}
+      },
+      "id": "f28f0504-818e-41c6-98c0-4a39ceab4caa",
+      "name": "Lead Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1104,
+        288
+      ],
+      "webhookId": "YOUR_N8N_WEBHOOK_URL"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || {};\nconst name = (body.name || \"\").trim();\nconst email = (body.email || \"\").trim();\nconst phone = (body.phone || \"\").trim();\nconst service_type = (body.service_type || \"\").trim();\nconst urgency = (body.urgency || \"\").trim();\nconst message = (body.message || \"\").trim();\nconst errors = [];\nif (!name) errors.push(\"name is required\");\nif (!email) errors.push(\"email is required\");\nif (!service_type) errors.push(\"service_type is required\");\nif (email && !email.includes(\"@\")) errors.push(\"email format invalid\");\nif (errors.length > 0) throw new Error(\"Validation failed: \" + errors.join(\", \"));\nreturn [{ json: { name, email, phone, service_type, urgency, message, company: \"Rodgers HVAC\", received_at: new Date().toISOString() } }];"
+      },
+      "id": "f631138b-9873-47e7-9336-5755aa901544",
+      "name": "Validate Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -880,
+        288
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ \"model\": \"claude-haiku-4-5-20251001\", \"max_tokens\": 1024, \"messages\": [{ \"role\": \"user\", \"content\": \"You are a lead qualification assistant for Rodgers Hvac. Respond with ONLY a raw JSON object. No backticks. No markdown. Start with { end with }.\\n\\nLead:\\nName: \" + $json.name + \"\\nEmail: \" + $json.email + \"\\nPhone: \" + $json.phone + \"\\nService: \" + $json.service_type + \"\\nUrgency: \" + $json.urgency + \"\\nMessage: \" + $json.message + \"\\n\\nRules:\\n- hot: score 8-10, emergency/immediate\\n- warm: score 4-7, real need not urgent\\n- cold: score 1-3, browsing/vague\\n\\nJSON:\\n{\\n  \\\"score\\\": <1-10>,\\n  \\\"classification\\\": \\\"hot\\\"|\\\"warm\\\"|\\\"cold\\\",\\n  \\\"reasoning\\\": \\\"<brief>\\\",\\n  \\\"draft_subject\\\": \\\"<subject>\\\",\\n  \\\"draft_email\\\": \\\"<body>\\\",\\n  \\\"next_action\\\": \\\"Professional next step e.g. 'Call [customer name] immediately at [phone] — [issue summary]',\\n  \\\"task_priority\\\": \\\"high\\\"|\\\"medium\\\"|\\\"low\\\"\\n}\" }] }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "03ca5211-cafb-4d1d-9545-2e962366e31c",
+      "name": "Claude Lead Scoring",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -656,
+        192
+      ],
+      "retryOnFail": true,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_ANTHROPIC_API_KEY",
+          "name": "Header Auth account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const lead = $(\"Validate Input\").first().json;\nconst raw = $input.first().json.content?.[0]?.text ?? \"\";\nconst cleaned = raw.replace(/^```json\\s*/i, \"\").replace(/^```\\s*/i, \"\").replace(/\\s*```$/i, \"\").replace(/`/g, \"\").trim();\nlet parsed;\ntry { parsed = JSON.parse(cleaned); } catch (e) { throw new Error(\"JSON parse failed. Raw: \" + raw.substring(0, 200)); }\nconst required = [\"score\",\"classification\",\"reasoning\",\"draft_subject\",\"draft_email\",\"next_action\",\"task_priority\"];\nconst missing = required.filter(f => parsed[f] === undefined || parsed[f] === null);\nif (missing.length > 0) throw new Error(\"Missing fields: \" + missing.join(\", \"));\nconst classification = String(parsed.classification).toLowerCase().trim();\nif (![\"hot\",\"warm\",\"cold\"].includes(classification)) throw new Error(\"Invalid classification: \" + parsed.classification);\nconst score = Number(parsed.score);\nif (isNaN(score) || score < 1 || score > 10) throw new Error(\"Invalid score: \" + parsed.score);\nconst priority = String(parsed.task_priority).toLowerCase().trim();\nconst normalizedPriority = [\"high\",\"medium\",\"low\"].includes(priority) ? priority : \"medium\";\nreturn [{ json: { submitted_at: lead.received_at, name: lead.name, email: lead.email, phone: lead.phone, service_type: lead.service_type, urgency: lead.urgency, message: lead.message, company: \"Rodgers HVAC\", score, classification, reasoning: parsed.reasoning, draft_subject: parsed.draft_subject, draft_email: parsed.draft_email, next_action: parsed.next_action, task_priority: normalizedPriority } }];"
+      },
+      "id": "d842ebe5-f40b-4c0d-9ef3-99775669eac6",
+      "name": "Parse and Validate Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -432,
+        288
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.classification }}",
+                    "rightValue": "hot",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.classification }}",
+                    "rightValue": "warm",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.classification }}",
+                    "rightValue": "cold",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "caec7e65-7a97-4ae4-bf83-d2731cbbfe04",
+      "name": "Route by Classification",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -208,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "h1",
+              "name": "route",
+              "value": "hot",
+              "type": "string"
+            },
+            {
+              "id": "h2",
+              "name": "follow_up_required",
+              "value": "true",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "d5ec7868-a1b0-4a2a-90bd-2e7aa91ca4af",
+      "name": "Enrich Hot Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        16,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_HOT_TAB_ID"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "5766c1c8-857e-4d42-b3fb-95dc4fb0b568",
+      "name": "Write Hot Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        -112
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "w1",
+              "name": "route",
+              "value": "warm",
+              "type": "string"
+            },
+            {
+              "id": "w2",
+              "name": "follow_up_required",
+              "value": "true",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "8b9d5fe5-aec4-408e-b7f9-2ace6249d1cb",
+      "name": "Enrich Warm Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        16,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_WARM_TAB_ID"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "ebf98868-0e5e-44cd-9a98-1f7ff8ca1518",
+      "name": "Write Warm Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        80
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1",
+              "name": "route",
+              "value": "cold",
+              "type": "string"
+            },
+            {
+              "id": "c2",
+              "name": "follow_up_required",
+              "value": "false",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "a8aa1ebf-3626-4771-83ae-c92908f978d7",
+      "name": "Enrich Cold Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        16,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_COLD_TAB_ID"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "a3b24a66-743b-4684-bc32-04a6cd5bfbdc",
+      "name": "Write Cold Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        272
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fb1",
+              "name": "route",
+              "value": "unmatched",
+              "type": "string"
+            },
+            {
+              "id": "fb2",
+              "name": "follow_up_required",
+              "value": "true",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "de0a9132-8c31-4766-84fe-36ca8423cba5",
+      "name": "Unmatched Classification",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        16,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_ERRORS_TAB_ID"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "71e2e82b-3af1-4a21-ae84-845159e4f44e",
+      "name": "Write Fallback Error",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        464
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json || {};\nreturn [{ json: { submitted_at: new Date().toISOString(), name: body.name || '', email: body.email || '', phone: body.phone || '', service_type: body.service_type || '', urgency: body.urgency || '', message: body.message || '', company: 'Rodgers HVAC', route: 'validation_error', classification: 'error', score: '', reasoning: $input.first().json.message || 'Validation failed', draft_subject: '', draft_email: '', next_action: 'Review submission manually', task_priority: 'high', follow_up_required: 'true' } }];"
+      },
+      "id": "0db69814-9246-409c-9aa1-cb673414b252",
+      "name": "Code in JavaScript1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -656,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_ERRORS_TAB_ID"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "a44fec5b-85d9-4b38-9975-7e70174eabf1",
+      "name": "Write Validation Error",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -416,
+        512
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const lead = $(\"Validate Input\").first().json;\nconst errMsg = $input.first().json.message || 'Claude API call failed';\nreturn [{ json: { submitted_at: lead.received_at || new Date().toISOString(), name: lead.name || '', email: lead.email || '', phone: lead.phone || '', service_type: lead.service_type || '', urgency: lead.urgency || '', message: lead.message || '', company: 'Rodgers HVAC', route: 'claude_api_error', classification: 'error', score: '', reasoning: errMsg, draft_subject: '', draft_email: '', next_action: 'Retry or score manually', task_priority: 'high', follow_up_required: 'true' } }];"
+      },
+      "id": "d0e48156-f620-4dee-92c9-389b72bc6cbc",
+      "name": "Code in JavaScript2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -176,
+        512
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_ERRORS_TAB_ID"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "2eb35f03-ba43-4867-8dae-605487a4fc11",
+      "name": "Write Claude API Error",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        64,
+        672
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const lead = $(\"Validate Input\").first().json;\nconst errMsg = $input.first().json.message || 'JSON parse failed';\nreturn [{ json: { submitted_at: lead.received_at || new Date().toISOString(), name: lead.name || '', email: lead.email || '', phone: lead.phone || '', service_type: lead.service_type || '', urgency: lead.urgency || '', message: lead.message || '', company: 'Rodgers HVAC', route: 'parse_error', classification: 'error', score: '', reasoning: errMsg, draft_subject: '', draft_email: '', next_action: 'Review Claude response manually', task_priority: 'high', follow_up_required: 'true' } }];"
+      },
+      "id": "babdbabc-cb2d-47a9-a6c8-2ce8e346983a",
+      "name": "Code in JavaScript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -480,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_ERRORS_TAB_ID"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "94c27b5c-6b84-43b8-b7a9-72382cef5757",
+      "name": "Write Parse Error",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -288,
+        -48
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Lead Intake Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Input": {
+      "main": [
+        [
+          {
+            "node": "Claude Lead Scoring",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ],
+      "error": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude Lead Scoring": {
+      "main": [
+        [
+          {
+            "node": "Parse and Validate Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ],
+      "error": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse and Validate Response": {
+      "main": [
+        [
+          {
+            "node": "Route by Classification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ],
+      "error": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Classification": {
+      "main": [
+        [
+          {
+            "node": "Enrich Hot Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Enrich Warm Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Enrich Cold Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Unmatched Classification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich Hot Lead": {
+      "main": [
+        [
+          {
+            "node": "Write Hot Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich Warm Lead": {
+      "main": [
+        [
+          {
+            "node": "Write Warm Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich Cold Lead": {
+      "main": [
+        [
+          {
+            "node": "Write Cold Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unmatched Classification": {
+      "main": [
+        [
+          {
+            "node": "Write Fallback Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Write Validation Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Write Claude API Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Write Parse Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "YOUR_N8N_VERSION_ID",
+  "meta": {
+    "aiBuilderAssisted": true,
+    "instanceId": "YOUR_N8N_INSTANCE_ID"
+  },
+  "id": "YOUR_N8N_WORKFLOW_ID",
+  "tags": []
+}

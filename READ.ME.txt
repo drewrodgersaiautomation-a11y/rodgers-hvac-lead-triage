@@ -1,0 +1,187 @@
+# Rodgers HVAC — AI Lead Triage System
+
+An end-to-end lead qualification and response automation built with **n8n**, **Claude AI (Haiku)**, and **Google Sheets**. Inbound leads from a web form are scored, classified, and responded to automatically — without any manual review for routing.
+
+---
+
+## The Problem
+
+HVAC businesses get leads at all hours. An emergency AC failure at 2pm in July and a vague "thinking about a tune-up" inquiry look identical in an inbox. Without triage, urgent leads sit next to cold ones and the business either responds to everything slowly or misses the hot jobs entirely.
+
+This system solves that by automatically classifying every lead the moment it comes in and taking the appropriate action immediately.
+
+---
+
+## What It Does
+
+1. **Captures the lead** via a webhook connected to a web intake form
+2. **Validates the input** — checks for required fields before passing to AI
+3. **Scores and classifies the lead** using Claude Haiku based on urgency signals, service type, and message content
+4. **Routes by classification** — Hot, Warm, or Cold — each gets a different response path
+5. **Generates a personalized follow-up email** — written by Claude specific to the lead's situation, sent automatically to the customer
+6. **Sends a technician dispatch note** — a plain-language action item ("Call [name] immediately at [phone] — [issue summary]") routed to the business
+7. **Logs everything to Google Sheets** — lead details, score, classification, reasoning, and priority all land in a live spreadsheet
+
+---
+
+## Lead Classification Logic
+
+Claude evaluates each lead on three signals and returns a structured JSON response:
+
+| Classification | Score | Criteria |
+|---|---|---|
+| **Hot** | 8–10 | Emergency / immediate need (no AC in summer, heating failure, system down) |
+| **Warm** | 4–7 | Real need, not urgent (scheduled maintenance, intermittent issue, planning a replacement) |
+| **Cold** | 1–3 | Vague / browsing (no clear service need, incomplete information) |
+
+**Claude prompt output includes:**
+- Numeric score (1–10)
+- Classification label
+- Brief reasoning
+- Personalized customer email (subject + body)
+- Technician next action note
+- Task priority (high / medium / low)
+
+---
+
+## Workflow Architecture
+
+```
+Lead Form (Web)
+      │
+      ▼
+Lead Intake Webhook
+      │
+      ▼
+Validate Input
+      │
+      ▼
+Parse & Validate Response
+      │
+      ▼
+Claude Lead Scoring (Haiku)
+      │
+      ▼
+Route by Classification
+      │
+   ┌──┴────────────┬──────────────┐
+   ▼               ▼              ▼
+Hot Path       Warm Path      Cold Path
+   │               │              │
+   ▼               ▼              ▼
+Enrich +       Enrich +       Enrich +
+Write Email    Write Email    Write Email
+   │               │              │
+   └──────┬────────┘──────────────┘
+          ▼
+   Append to Google Sheet
+```
+
+Error handling nodes catch: parse errors, validation failures, unmatched classifications, and Claude API errors — each routes to a dedicated error log row in the sheet.
+
+---
+
+## Stack
+
+| Tool | Role |
+|---|---|
+| **n8n** (cloud) | Workflow orchestration |
+| **Claude Haiku** (`claude-haiku-4-5`) | Lead scoring + response generation |
+| **Google Sheets** | Lead log and business dashboard |
+| **Webhook** | Form-to-workflow trigger |
+| **SMTP / Email node** | Automated customer response |
+
+---
+
+## Sample Claude Prompt
+
+The scoring prompt passes structured lead data and instructs Claude to return raw JSON only:
+
+```
+You are a lead qualification assistant for Rodgers HVAC.
+Respond with ONLY a raw JSON object. No backticks. No markdown.
+
+Lead:
+Name: [name]
+Email: [email]
+Phone: [phone]
+Service: [service_type]
+Urgency: [urgency]
+Message: [message]
+
+Rules:
+- hot: score 8-10, emergency/immediate
+- warm: score 4-7, real need not urgent  
+- cold: score 1-3, browsing/vague
+
+Return:
+{
+  "score": <1-10>,
+  "classification": "hot"|"warm"|"cold",
+  "reasoning": "<brief>",
+  "draft_subject": "<subject>",
+  "draft_email": "<body>",
+  "next_action": "e.g. Call [name] immediately at [phone] — [issue]",
+  "task_priority": "high"|"medium"|"low"
+}
+```
+
+---
+
+## Sample Output
+
+**Hot lead — emergency AC failure:**
+
+```json
+{
+  "score": 9,
+  "classification": "hot",
+  "reasoning": "Customer reporting no AC during peak summer heat, flagged as emergency",
+  "draft_subject": "Emergency AC Repair — We Have Availability Today",
+  "draft_email": "Hi Shawn, Thank you for reaching out to Rodgers HVAC...",
+  "next_action": "Call Shawn immediately at 717-555-0192 — AC down, emergency repair needed today",
+  "task_priority": "high"
+}
+```
+
+---
+
+## Business Impact
+
+- **Zero manual triage** — every lead is scored and responded to the moment the form submits
+- **Hot leads get a same-day response automatically** — no jobs lost to slow follow-up
+- **Technicians get plain-English dispatch notes** — not raw form data
+- **Every lead is logged** with score, reasoning, and priority — full visibility for the business owner
+
+---
+
+## Files in This Repo
+
+```
+/rodgers-hvac-lead-triage
+├── README.md                    ← This file
+├── workflow/
+│   └── rodgers_hvac_triage.json ← n8n workflow export (importable)
+├── form/
+│   └── index.html               ← Lead intake form (local web page)
+└── docs/
+    └── demo.md                  ← Loom demo link + walkthrough notes
+```
+
+---
+
+## How to Use
+
+1. Import `workflow/rodgers_hvac_triage.json` into your n8n instance
+2. Set credentials: Anthropic API key, Google Sheets OAuth, SMTP
+3. Update the Google Sheet ID in the append nodes
+4. Connect the webhook URL to your intake form
+5. Submit a test lead — check the sheet and your inbox
+
+---
+
+## Author
+
+**Drew Rodgers** — [Rodgers AI](https://linkedin.com/in/yourprofile)  
+AI workflow automation for small and mid-size service businesses.  
+Stack: Claude, n8n, Supabase, Node.js, Google Sheets API

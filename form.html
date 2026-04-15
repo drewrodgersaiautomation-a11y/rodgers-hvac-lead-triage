@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Service | Rodgers HVAC</title>
+  <meta name="description" content="Request heating or cooling service from Rodgers HVAC in Lancaster, PA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body:    ['Open Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: { 950: '#050D1A', 900: '#0A1628', 800: '#0F1F38', 700: '#162847' },
+            heat: { 600: '#EA6B0A', 500: '#F97316', 400: '#FB923C' },
+            cool: { 500: '#0EA5E9', 400: '#38BDF8' },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Open Sans', sans-serif; }
+    h1, h2, h3, label { font-family: 'Poppins', sans-serif; }
+
+    /* ----------------------------------------------------------
+       PASTE YOUR N8N WEBHOOK URL IN THE JAVASCRIPT BELOW.
+       Search for: WEBHOOK_URL
+       ---------------------------------------------------------- */
+
+    /* Focus ring on all inputs */
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #F97316;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+    }
+
+    /* Error state on inputs */
+    input.field-error, select.field-error, textarea.field-error {
+      border-color: #EF4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+    }
+
+    /* Submit button loading state */
+    #submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Fade-in for success / error banners */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.3s ease forwards; }
+
+    /* Spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 font-body antialiased min-h-screen">
+
+  <!-- ── Top bar ─────────────────────────────────────────── -->
+  <header class="bg-navy-900 border-b border-white/[0.07]">
+    <div class="max-w-3xl mx-auto px-5 py-4 flex items-center justify-between">
+
+      <!-- Logo (same SVG as main site) -->
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <svg width="38" height="38" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="lgH" x1="4" y1="2" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F97316"/>
+              <stop offset="55%" stop-color="#C2410C"/>
+              <stop offset="100%" stop-color="#0F172A"/>
+            </linearGradient>
+          </defs>
+          <path d="M23 2L41 12.5V33.5L23 44L5 33.5V12.5L23 2Z" fill="url(#lgH)"/>
+          <path d="M23 29C23 29 17.5 23.5 17.5 19C17.5 15.5 19.8 13 23 12C23 12 20.5 16 23 18.5C23 18.5 25.5 15 27.5 13.5C27.5 13.5 28.5 18 26 21.5C26 21.5 28.5 19 30 16.5C30 16.5 30 25 23 29Z" fill="white"/>
+          <line x1="17" y1="35" x2="29" y2="35" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="20" y1="32" x2="20" y2="38" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="26" y1="32" x2="26" y2="38" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="17" cy="35" r="1.5" fill="#38BDF8"/>
+          <circle cx="29" cy="35" r="1.5" fill="#38BDF8"/>
+        </svg>
+        <div class="leading-none">
+          <div class="font-heading font-black text-white text-[16px] tracking-tight">RODGERS</div>
+          <div class="font-heading text-heat-400 text-[10px] font-bold tracking-[0.2em]">HVAC</div>
+        </div>
+      </a>
+
+      <!-- Emergency phone -->
+      <a href="tel:+17175550199" class="flex items-center gap-2 text-white/70 hover:text-white transition-colors text-sm">
+        <svg class="w-4 h-4 text-heat-400" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </svg>
+        <span class="font-semibold">(717) 555-0199</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ── Main card ─────────────────────────────────────────── -->
+  <main class="max-w-3xl mx-auto px-5 py-12">
+
+    <!-- Page heading -->
+    <div class="mb-8">
+      <h1 class="font-heading font-black text-navy-900 text-3xl md:text-4xl mb-2">
+        Request HVAC Service
+      </h1>
+      <p class="text-slate-500 text-base leading-relaxed">
+        Fill out the form below and we'll get back to you within 2 business hours.
+        For emergencies, call <a href="tel:+17175550199" class="text-heat-500 font-semibold hover:underline">(717) 555-0199</a> directly.
+      </p>
+    </div>
+
+    <!-- ── Success banner (hidden by default) ── -->
+    <div id="banner-success" class="hidden fade-in mb-6 rounded-xl border border-green-200 bg-green-50 p-5 flex items-start gap-3" role="alert" aria-live="polite">
+      <svg class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <div>
+        <p class="font-heading font-bold text-green-800 text-sm mb-0.5">Request received — thank you!</p>
+        <p class="text-green-700 text-sm">We'll call or email you back within 2 business hours. For emergencies, call (717) 555-0199 any time.</p>
+      </div>
+    </div>
+
+    <!-- ── Error banner (hidden by default) ── -->
+    <div id="banner-error" class="hidden fade-in mb-6 rounded-xl border border-red-200 bg-red-50 p-5 flex items-start gap-3" role="alert" aria-live="polite">
+      <svg class="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <div>
+        <p class="font-heading font-bold text-red-800 text-sm mb-0.5">Submission failed</p>
+        <p id="banner-error-msg" class="text-red-700 text-sm">Something went wrong. Please try again or call us directly at (717) 555-0199.</p>
+      </div>
+    </div>
+
+    <!-- ── Form card ── -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-7 md:p-10">
+      <form id="lead-form" novalidate>
+
+        <!-- Row: Full Name + Email -->
+        <div class="grid sm:grid-cols-2 gap-5 mb-5">
+
+          <!-- Full Name -->
+          <div>
+            <label for="f-name" class="block text-sm font-semibold text-navy-900 mb-1.5">
+              Full Name <span class="text-red-500" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="f-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Jane Smith"
+              class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 transition-all"
+            >
+            <p class="field-msg hidden text-red-500 text-xs mt-1.5" id="err-name">Please enter your full name.</p>
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="f-email" class="block text-sm font-semibold text-navy-900 mb-1.5">
+              Email Address <span class="text-red-500" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="f-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="jane@example.com"
+              class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 transition-all"
+            >
+            <p class="field-msg hidden text-red-500 text-xs mt-1.5" id="err-email">Please enter a valid email address.</p>
+          </div>
+        </div>
+
+        <!-- Row: Phone + Service Type -->
+        <div class="grid sm:grid-cols-2 gap-5 mb-5">
+
+          <!-- Phone -->
+          <div>
+            <label for="f-phone" class="block text-sm font-semibold text-navy-900 mb-1.5">
+              Phone Number <span class="text-red-500" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="f-phone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              placeholder="(717) 000-0000"
+              class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 transition-all"
+            >
+            <p class="field-msg hidden text-red-500 text-xs mt-1.5" id="err-phone">Please enter a phone number.</p>
+          </div>
+
+          <!-- Service Type -->
+          <div>
+            <label for="f-service-type" class="block text-sm font-semibold text-navy-900 mb-1.5">
+              Service Type <span class="text-red-500" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="f-service-type"
+              name="service_type"
+              class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 transition-all appearance-none bg-white"
+            >
+              <option value="">Select a service...</option>
+              <option value="Heating Repair">Heating Repair</option>
+              <option value="AC Repair">AC Repair</option>
+              <option value="AC Installation">AC Installation</option>
+              <option value="New System Installation">New System Installation</option>
+              <option value="Maintenance Plan">Maintenance Plan</option>
+              <option value="Ductless Mini-Split">Ductless Mini-Split</option>
+              <option value="Heat Pump">Heat Pump</option>
+              <option value="Emergency Service">Emergency Service</option>
+              <option value="Other">Other / Not Sure</option>
+            </select>
+            <p class="field-msg hidden text-red-500 text-xs mt-1.5" id="err-service-type">Please select a service type.</p>
+          </div>
+        </div>
+
+        <!-- Urgency -->
+        <div class="mb-5">
+          <label class="block text-sm font-semibold text-navy-900 mb-2.5">
+            Urgency <span class="text-red-500" aria-hidden="true">*</span>
+          </label>
+          <!-- Radio pill group — value stored in hidden input -->
+          <div class="flex flex-wrap gap-2.5" id="urgency-group" role="radiogroup" aria-labelledby="urgency-label">
+            <label class="urgency-pill cursor-pointer">
+              <input type="radio" name="urgency" value="Emergency" class="sr-only">
+              <span class="block border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 transition-all hover:border-heat-500 hover:text-heat-500 select-none">
+                🚨 Emergency (Today)
+              </span>
+            </label>
+            <label class="urgency-pill cursor-pointer">
+              <input type="radio" name="urgency" value="Urgent" class="sr-only">
+              <span class="block border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 transition-all hover:border-heat-500 hover:text-heat-500 select-none">
+                ⚡ Urgent (1–2 Days)
+              </span>
+            </label>
+            <label class="urgency-pill cursor-pointer">
+              <input type="radio" name="urgency" value="Routine" class="sr-only">
+              <span class="block border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 transition-all hover:border-heat-500 hover:text-heat-500 select-none">
+                📅 Routine (This Week)
+              </span>
+            </label>
+            <label class="urgency-pill cursor-pointer">
+              <input type="radio" name="urgency" value="Planning Ahead" class="sr-only">
+              <span class="block border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 transition-all hover:border-heat-500 hover:text-heat-500 select-none">
+                🗓️ Planning Ahead
+              </span>
+            </label>
+          </div>
+          <p class="field-msg hidden text-red-500 text-xs mt-1.5" id="err-urgency">Please select an urgency level.</p>
+        </div>
+
+        <!-- Message -->
+        <div class="mb-7">
+          <label for="f-message" class="block text-sm font-semibold text-navy-900 mb-1.5">
+            Message <span class="text-slate-400 font-normal text-xs">(optional)</span>
+          </label>
+          <textarea
+            id="f-message"
+            name="message"
+            rows="4"
+            placeholder="Describe your issue, the equipment involved, or anything that would help us prepare for your visit..."
+            class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 transition-all resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Submit -->
+        <button
+          id="submit-btn"
+          type="submit"
+          class="w-full bg-heat-500 hover:bg-heat-600 text-white font-heading font-bold text-base py-4 rounded-xl transition-colors flex items-center justify-center gap-2.5"
+        >
+          <span id="btn-label">Submit Service Request</span>
+          <span id="btn-spinner" class="hidden spinner"></span>
+        </button>
+
+        <p class="text-slate-400 text-xs text-center mt-3">
+          We'll respond within 2 business hours. For emergencies, call
+          <a href="tel:+17175550199" class="text-heat-500 hover:underline font-semibold">(717) 555-0199</a>.
+        </p>
+
+      </form>
+    </div><!-- /form card -->
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="border-t border-slate-200 mt-16 py-6">
+    <p class="text-center text-slate-400 text-xs">
+      © 2024 Rodgers HVAC · Lancaster, PA · PA License #PA-0087342
+    </p>
+  </footer>
+
+
+  <!-- ================================================================
+       JAVASCRIPT — Form logic & n8n webhook integration
+       ================================================================ -->
+  <script>
+    // ----------------------------------------------------------------
+    // CONFIG
+    // ▶ Replace this value with your real n8n production webhook URL.
+    //   Example: "https://your-n8n-instance.app.n8n.cloud/webhook/abc123"
+    // ----------------------------------------------------------------
+    const WEBHOOK_URL = 'YOUR_N8N_WEBHOOK_URL_HERE';
+
+
+    // ----------------------------------------------------------------
+    // Urgency pill — visual selected state
+    // ----------------------------------------------------------------
+    document.querySelectorAll('.urgency-pill input[type="radio"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        // Clear all pills
+        document.querySelectorAll('.urgency-pill span').forEach(span => {
+          span.classList.remove('border-heat-500', 'bg-heat-500', 'text-white');
+          span.classList.add('border-slate-200', 'text-slate-600');
+        });
+        // Highlight selected pill
+        const selectedSpan = radio.closest('.urgency-pill').querySelector('span');
+        selectedSpan.classList.add('border-heat-500', 'bg-heat-500', 'text-white');
+        selectedSpan.classList.remove('border-slate-200', 'text-slate-600');
+        // Clear urgency error if visible
+        clearError('urgency');
+      });
+    });
+
+
+    // ----------------------------------------------------------------
+    // Validation helpers
+    // ----------------------------------------------------------------
+    function showError(field, show = true) {
+      const input = document.getElementById('f-' + field) || document.getElementById('urgency-group');
+      const msg   = document.getElementById('err-' + field);
+      if (show) {
+        input?.classList.add('field-error');
+        msg?.classList.remove('hidden');
+      } else {
+        input?.classList.remove('field-error');
+        msg?.classList.add('hidden');
+      }
+    }
+
+    function clearError(field) { showError(field, false); }
+
+    // Clear errors on input
+    ['name', 'email', 'phone'].forEach(id => {
+      document.getElementById('f-' + id)?.addEventListener('input', () => clearError(id));
+    });
+    document.getElementById('f-service-type')?.addEventListener('change', () => clearError('service-type'));
+
+    function validateForm(data) {
+      let valid = true;
+
+      if (!data.name.trim()) { showError('name'); valid = false; }
+      else clearError('name');
+
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
+      if (!emailOk) { showError('email'); valid = false; }
+      else clearError('email');
+
+      if (!data.phone.trim()) { showError('phone'); valid = false; }
+      else clearError('phone');
+
+      if (!data.service_type) { showError('service-type'); valid = false; }
+      else clearError('service-type');
+
+      if (!data.urgency) { showError('urgency'); valid = false; }
+      else clearError('urgency');
+
+      return valid;
+    }
+
+
+    // ----------------------------------------------------------------
+    // Submit handler
+    // ----------------------------------------------------------------
+    document.getElementById('lead-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      hideBanners();
+
+      // Build payload — field names must match n8n workflow exactly
+      const payload = {
+        name:         document.getElementById('f-name').value.trim(),
+        email:        document.getElementById('f-email').value.trim(),
+        phone:        document.getElementById('f-phone').value.trim(),
+        service_type: document.getElementById('f-service-type').value,
+        urgency:      document.querySelector('input[name="urgency"]:checked')?.value || '',
+        message:      document.getElementById('f-message').value.trim(),
+      };
+
+      if (!validateForm(payload)) return; // stop if invalid
+
+      setLoading(true);
+
+      console.log('[Rodgers HVAC] Submitting lead payload:', payload);
+
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify(payload),
+        });
+
+        if (!res.ok) {
+          // n8n returned a non-2xx status
+          const body = await res.text().catch(() => '');
+          console.error('[Rodgers HVAC] Webhook returned HTTP', res.status, body);
+          showBanner('error', `Server returned status ${res.status}. Please try again or call us directly.`);
+          return;
+        }
+
+        console.log('[Rodgers HVAC] Submission successful. HTTP', res.status);
+        showBanner('success');
+        document.getElementById('lead-form').reset();
+        resetUrgencyPills();
+        scrollToBanner();
+
+      } catch (err) {
+        // Network error, CORS block, or webhook unreachable
+        console.error('[Rodgers HVAC] Fetch error:', err);
+        showBanner('error', 'Could not reach the server. Check your connection or call (717) 555-0199 directly.');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+
+    // ----------------------------------------------------------------
+    // UI helpers
+    // ----------------------------------------------------------------
+    function setLoading(loading) {
+      const btn     = document.getElementById('submit-btn');
+      const label   = document.getElementById('btn-label');
+      const spinner = document.getElementById('btn-spinner');
+      btn.disabled  = loading;
+      label.textContent = loading ? 'Sending...' : 'Submit Service Request';
+      spinner.classList.toggle('hidden', !loading);
+    }
+
+    function showBanner(type, errorMsg) {
+      hideBanners();
+      if (type === 'success') {
+        const el = document.getElementById('banner-success');
+        el.classList.remove('hidden');
+        el.classList.add('fade-in');
+      } else {
+        const el  = document.getElementById('banner-error');
+        const msg = document.getElementById('banner-error-msg');
+        if (errorMsg) msg.textContent = errorMsg;
+        el.classList.remove('hidden');
+        el.classList.add('fade-in');
+      }
+    }
+
+    function hideBanners() {
+      ['banner-success', 'banner-error'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    function scrollToBanner() {
+      document.getElementById('banner-success')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetUrgencyPills() {
+      document.querySelectorAll('.urgency-pill span').forEach(span => {
+        span.classList.remove('border-heat-500', 'bg-heat-500', 'text-white');
+        span.classList.add('border-slate-200', 'text-slate-600');
+      });
+    }
+  </script>
+
+</body>
+</html>

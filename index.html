@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rodgers HVAC | Heating & Cooling Lancaster, PA</title>
+  <meta name="description" content="Lancaster PA's most trusted HVAC company. Heating repair, AC installation, maintenance plans, and 24/7 emergency service. Licensed, insured, NATE certified.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Open Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#050D1A',
+              900: '#0A1628',
+              800: '#0F1F38',
+              700: '#162847',
+            },
+            heat: { 600: '#EA6B0A', 500: '#F97316', 400: '#FB923C', 300: '#FED7AA' },
+            cool: { 600: '#0284C7', 500: '#0EA5E9', 400: '#38BDF8', 300: '#BAE6FD' },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Open Sans', sans-serif; }
+    h1, h2, h3, h4, h5 { font-family: 'Poppins', sans-serif; }
+
+    /* Hero dark mesh background */
+    .hero-bg {
+      background:
+        linear-gradient(135deg, rgba(5,13,26,0.98) 0%, rgba(10,22,40,0.96) 60%, rgba(15,31,56,0.98) 100%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Gradient text utilities */
+    .text-gradient-heat {
+      background: linear-gradient(135deg, #F97316 0%, #FBBF24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .text-gradient-cool {
+      background: linear-gradient(135deg, #38BDF8 0%, #818CF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Accent divider line */
+    .flame-line {
+      background: linear-gradient(90deg, transparent, #F97316, #FBBF24, #F97316, transparent);
+      height: 2px;
+      width: 48px;
+    }
+
+    /* Card hover lift */
+    .lift {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.14);
+    }
+
+    /* CTA pulse glow */
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+      50%       { box-shadow: 0 0 28px 6px rgba(249, 115, 22, 0.25); }
+    }
+    .btn-glow { animation: pulse-glow 3s ease-in-out infinite; }
+
+    /* Underline nav hover */
+    .nav-item { position: relative; }
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: #F97316;
+      transition: width 0.3s ease;
+    }
+    .nav-item:hover::after { width: 100%; }
+
+    /* Fade-up on scroll */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scroll animation delay helpers */
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+
+    /* Snowflake spin */
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    .spin-slow { animation: spin-slow 18s linear infinite; }
+
+    /* Number counter */
+    @keyframes count-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Form inputs */
+    input, textarea, select {
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: #F97316 !important; }
+
+    /* Testimonial quote mark */
+    .quote-mark::before {
+      content: '\201C';
+      font-family: 'Poppins', sans-serif;
+      font-size: 5rem;
+      line-height: 0;
+      color: #F97316;
+      opacity: 0.15;
+      position: absolute;
+      top: 2rem;
+      left: 1.5rem;
+    }
+
+    /* Sticky nav shadow on scroll */
+    .nav-scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.35); }
+
+    /* Section label badge */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #F97316;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+
+<body class="bg-white font-body antialiased">
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<header id="site-nav" class="fixed top-0 inset-x-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-white/[0.07] transition-shadow">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="flex items-center justify-between h-[72px]">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- Hex badge icon -->
+        <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="lgHex" x1="4" y1="2" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F97316"/>
+              <stop offset="55%" stop-color="#C2410C"/>
+              <stop offset="100%" stop-color="#0F172A"/>
+            </linearGradient>
+          </defs>
+          <!-- Hexagon -->
+          <path d="M23 2L41 12.5V33.5L23 44L5 33.5V12.5L23 2Z" fill="url(#lgHex)"/>
+          <!-- Flame -->
+          <path d="M23 29C23 29 17.5 23.5 17.5 19C17.5 15.5 19.8 13 23 12C23 12 20.5 16 23 18.5C23 18.5 25.5 15 27.5 13.5C27.5 13.5 28.5 18 26 21.5C26 21.5 28.5 19 30 16.5C30 16.5 30 25 23 29Z" fill="white"/>
+          <!-- Cool bar -->
+          <line x1="17" y1="35" x2="29" y2="35" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="20" y1="32" x2="20" y2="38" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="26" y1="32" x2="26" y2="38" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="17" cy="35" r="1.5" fill="#38BDF8"/>
+          <circle cx="29" cy="35" r="1.5" fill="#38BDF8"/>
+        </svg>
+        <div class="leading-none">
+          <div class="font-heading font-black text-white text-[18px] tracking-tight">RODGERS</div>
+          <div class="font-heading text-heat-400 text-[11px] font-bold tracking-[0.22em]">HVAC</div>
+        </div>
+      </a>
+
+      <!-- Nav links -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#services"     class="nav-item text-white/70 hover:text-white text-sm font-medium transition-colors">Services</a>
+        <a href="#about"        class="nav-item text-white/70 hover:text-white text-sm font-medium transition-colors">About</a>
+        <a href="#testimonials" class="nav-item text-white/70 hover:text-white text-sm font-medium transition-colors">Reviews</a>
+        <a href="#areas"        class="nav-item text-white/70 hover:text-white text-sm font-medium transition-colors">Service Areas</a>
+        <a href="#contact"      class="nav-item text-white/70 hover:text-white text-sm font-medium transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right actions -->
+      <div class="flex items-center gap-3">
+        <a href="tel:+17175550199" class="hidden md:flex items-center gap-2 text-white/80 hover:text-white transition-colors">
+          <svg class="w-4 h-4 text-heat-400" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <span class="text-sm font-semibold">(717) 555-0199</span>
+        </a>
+        <a href="#contact" class="btn-glow bg-heat-500 hover:bg-heat-600 text-white text-sm font-bold font-heading tracking-wide px-5 py-2.5 rounded-lg transition-colors">
+          FREE ESTIMATE
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero-bg min-h-screen flex items-center pt-[72px] relative overflow-hidden">
+
+  <!-- Dot grid overlay -->
+  <div class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 38px 38px;"></div>
+
+  <!-- Ambient glows -->
+  <div class="absolute -top-24 -left-24 w-[600px] h-[600px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(249,115,22,0.12), transparent 70%);"></div>
+  <div class="absolute -bottom-32 -right-24 w-[600px] h-[600px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(14,165,233,0.10), transparent 70%);"></div>
+
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 pt-16 pb-0 relative z-10 w-full">
+    <div class="flex items-end justify-between gap-8">
+
+      <!-- LEFT: Text content -->
+      <div class="flex-1 max-w-[620px] pb-16">
+
+        <!-- Status badge -->
+        <div class="inline-flex items-center gap-2 bg-white/[0.08] border border-white/[0.15] rounded-full px-4 py-1.5 mb-8">
+          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse flex-shrink-0"></span>
+          <span class="text-white/85 text-sm font-medium">Lancaster, PA's #1 Rated HVAC Company · Est. 2009</span>
+        </div>
+
+        <!-- Main headline -->
+        <h1 class="font-heading font-black text-white leading-[1.04] mb-6" style="font-size: clamp(2.8rem, 7vw, 5.2rem);">
+          Stay <span class="text-gradient-heat">Warm.</span><br>
+          Stay <span class="text-gradient-cool">Cool.</span><br>
+          Stay <em class="not-italic text-white/80">Comfortable.</em>
+        </h1>
+
+        <p class="text-white/65 text-[1.1rem] md:text-[1.2rem] leading-relaxed max-w-[520px] mb-10">
+          Lancaster's most trusted heating and cooling specialists. Licensed, insured, and on-call 24/7. We treat your home like our own.
+        </p>
+
+        <!-- CTA buttons -->
+        <div class="flex flex-wrap gap-4 mb-16">
+          <a href="#contact" class="btn-glow flex items-center gap-2 bg-heat-500 hover:bg-heat-600 text-white font-bold font-heading text-[1rem] px-8 py-4 rounded-xl transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            Get Free Estimate
+          </a>
+          <a href="tel:+17175550199" class="flex items-center gap-2 bg-white/[0.08] hover:bg-white/[0.15] border border-white/[0.2] text-white font-bold font-heading text-[1rem] px-8 py-4 rounded-xl transition-colors">
+            <svg class="w-5 h-5 text-heat-400" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            (717) 555-0199
+          </a>
+        </div>
+
+        <!-- Trust badges row -->
+        <div class="flex flex-wrap gap-x-7 gap-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-green-500/15 border border-green-500/25 flex items-center justify-center flex-shrink-0">
+              <svg class="w-4.5 h-4.5 text-green-400" style="width:18px;height:18px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <span class="text-white/75 text-sm font-medium">Licensed & Insured</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-heat-500/15 border border-heat-500/25 flex items-center justify-center flex-shrink-0">
+              <svg style="width:18px;height:18px" class="text-heat-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <span class="text-white/75 text-sm font-medium">24/7 Emergency Service</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-yellow-400/15 border border-yellow-400/25 flex items-center justify-center flex-shrink-0">
+              <svg style="width:18px;height:18px" class="text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <span class="text-white/75 text-sm font-medium">4.9★ Google Rated</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-cool-500/15 border border-cool-500/25 flex items-center justify-center flex-shrink-0">
+              <svg style="width:18px;height:18px" class="text-cool-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+            </div>
+            <span class="text-white/75 text-sm font-medium">NATE Certified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Technician image -->
+      <div class="hidden lg:flex flex-col items-center flex-shrink-0 self-end" style="width: 420px;">
+
+        <!-- Glow behind technician -->
+        <div class="relative w-full flex justify-center">
+          <div class="absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none" style="width: 340px; height: 500px; background: radial-gradient(ellipse at 50% 80%, rgba(249,115,22,0.18) 0%, transparent 65%); filter: blur(20px);"></div>
+
+          <!-- Technician PNG -->
+          <img
+            src="technician.png"
+            alt="Rodgers HVAC Certified Technician"
+            class="relative z-10 object-contain object-bottom"
+            style="height: 780px; width: auto; margin-top: 32px; filter: drop-shadow(0 4px 24px rgba(0,0,0,0.5)) drop-shadow(0 1px 6px rgba(0,0,0,0.35));"
+          />
+        </div>
+
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-white/30 pointer-events-none">
+    <span class="text-[10px] tracking-[0.2em] uppercase font-medium">Scroll</span>
+    <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     STATS BAR
+============================================================ -->
+<section class="bg-navy-800 border-y border-white/[0.07] py-10">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div class="fade-up">
+        <div class="font-heading text-4xl font-black text-heat-500 mb-1">15+</div>
+        <div class="text-white/50 text-xs font-semibold uppercase tracking-widest">Years in Business</div>
+      </div>
+      <div class="fade-up delay-1">
+        <div class="font-heading text-4xl font-black text-heat-500 mb-1">4,800+</div>
+        <div class="text-white/50 text-xs font-semibold uppercase tracking-widest">Happy Customers</div>
+      </div>
+      <div class="fade-up delay-2">
+        <div class="font-heading text-4xl font-black text-heat-500 mb-1">4.9★</div>
+        <div class="text-white/50 text-xs font-semibold uppercase tracking-widest">Google Rating</div>
+      </div>
+      <div class="fade-up delay-3">
+        <div class="font-heading text-4xl font-black text-heat-500 mb-1">24/7</div>
+        <div class="text-white/50 text-xs font-semibold uppercase tracking-widest">Emergency Response</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SERVICES
+============================================================ -->
+<section id="services" class="py-24 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+    <div class="text-center mb-16 fade-up">
+      <div class="section-label justify-center">
+        <span class="flame-line"></span>
+        Our Services
+        <span class="flame-line"></span>
+      </div>
+      <h2 class="font-heading text-4xl md:text-5xl font-black text-navy-900 mb-4">Complete HVAC Solutions</h2>
+      <p class="text-slate-500 text-lg max-w-xl mx-auto">From routine tune-ups to full system replacements — we keep Lancaster homes comfortable year-round.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <!-- Heating -->
+      <div class="lift bg-white rounded-2xl p-7 shadow-sm border border-slate-100 group fade-up">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-100 to-red-50 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <defs>
+              <linearGradient id="flame1" x1="7" y1="3" x2="24" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FBBF24"/>
+                <stop offset="55%" stop-color="#F97316"/>
+                <stop offset="100%" stop-color="#DC2626"/>
+              </linearGradient>
+            </defs>
+            <path d="M15 26C15 26 8 20 8 14.5C8 10.5 10.5 7.5 15 6C15 6 12 11 15 13.5C15 13.5 18 9.5 20.5 8C20.5 8 21.5 13 19 16.5C19 16.5 21.5 14 23 11.5C23 11.5 23 21 15 26Z" fill="url(#flame1)"/>
+          </svg>
+        </div>
+        <h3 class="font-heading text-lg font-bold text-navy-900 mb-2">Heating</h3>
+        <p class="text-slate-500 text-sm leading-relaxed mb-5">Furnace installation, repair, and maintenance. Heat pumps and boiler service for Lancaster winters.</p>
+        <ul class="space-y-1.5">
+          <li class="flex items-center gap-2 text-slate-600 text-sm"><span class="text-heat-500 font-bold">→</span> Furnace repair & install</li>
+          <li class="flex items-center gap-2 text-slate-600 text-sm"><span class="text-heat-500 font-bold">→</span> Heat pump systems</li>
+          <li class="flex items-center gap-2 text-slate-600 text-sm"><span class="text-heat-500 font-bold">→</span> Boiler service & repair</li>
+        </ul>
+      </div>
+
+      <!-- Air Conditioning -->
+      <div class="lift bg-white rounded-2xl p-7 shadow-sm border border-slate-100 group fade-up delay-1">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-100 to-blue-50 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+          <svg class="spin-slow" width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <line x1="14" y1="2" x2="14" y2="26" stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="2" y1="14" x2="26" y2="14" stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="5.5" y1="5.5" x2="22.5" y2="22.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="22.5" y1="5.5" x2="5.5" y2="22.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="3" fill="#0EA5E9"/>
+            <circle cx="14" cy="2"  r="2" fill="#38BDF8"/>
+            <circle cx="14" cy="26" r="2" fill="#38BDF8"/>
+            <circle cx="2"  cy="14" r="2" fill="#38BDF8"/>
+            <circle cx="26" cy="14" r="2" fill="#38BDF8"/>
+          </svg>
+        </div>
+        <h3 class="font-heading text-lg font-bold text-navy-900 mb-2">Air Conditioning</h3>
+        <p class="text-slate-500 text-sm leading-relaxed mb-5">Central AC installation, repair, and seasonal tune-ups to keep you cool all summer long.</p>
+        <ul class="space-y-1.5">
+          <li class="flex items-center gap-2 text-slate-600 text-sm"><span class="text-cool-500 font-bold">→</span> AC repair & install</li>
+          <li class="flex items-center gap-2 text-slate-600 text-sm"><span class="text-cool-500 font-bold">→</span> Ductless mini-splits</li>
+          <li class="flex items-center gap-2 text-slate-600 text-sm"><span class="text-cool-500 font-bold">→</span> Seasonal tune-ups</li>
+        </ul>
+      </div>
+
+      <!-- Maintenance -->
+      <div class="lift bg-white rounded-2xl p-7 shadow-sm border border-slate-100 group fade-up delay-2">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-100 to-indigo-50 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+          <svg style="width:28px;height:28px" class="text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <h3 class="font-heading text-lg font-bold text-navy-900 mb-2">Maintenance Plans</h3>
+        <p class="text-slate-500 text-sm leading-relaxed mb-5">Bi-annual tune-ups, priority scheduling, and exclusive member discounts on all repairs.</p>
+        <ul class="space-y-1.5">
+          <li class="flex items-center gap-2 text-slate-600 text-sm"><span class="text-purple-500 font-bold">→</span> Spring & fall tune-ups</li>
+          <li class="flex items-center gap-2 text-slate-600 text-sm"><span class="text-purple-500 font-bold">→</span> Priority scheduling</li>
+          <li class="flex items-center gap-2 text-slate-600 text-sm"><span class="text-purple-500 font-bold">→</span> 15% repair discounts</li>
+        </ul>
+      </div>
+
+      <!-- Emergency — dark card -->
+      <div class="lift bg-navy-900 rounded-2xl p-7 shadow-lg group relative overflow-hidden fade-up delay-3">
+        <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(249,115,22,0.18), transparent 70%);"></div>
+        <div class="w-14 h-14 rounded-2xl bg-heat-500/15 border border-heat-500/30 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform relative z-10">
+          <svg style="width:28px;height:28px" class="text-heat-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <h3 class="font-heading text-lg font-bold text-white mb-2 relative z-10">Emergency Service</h3>
+        <p class="text-white/55 text-sm leading-relaxed mb-5 relative z-10">System down at 2am in January? We're on call every single night of the year.</p>
+        <ul class="space-y-1.5 relative z-10">
+          <li class="flex items-center gap-2 text-white/70 text-sm"><span class="text-heat-400 font-bold">→</span> Available 24/7/365</li>
+          <li class="flex items-center gap-2 text-white/70 text-sm"><span class="text-heat-400 font-bold">→</span> 2-hour response time</li>
+          <li class="flex items-center gap-2 text-white/70 text-sm"><span class="text-heat-400 font-bold">→</span> No after-hours upcharge</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     WHY CHOOSE US
+============================================================ -->
+<section id="about" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: Copy -->
+      <div class="fade-up">
+        <div class="section-label">
+          <span class="flame-line"></span>
+          Why Rodgers HVAC
+        </div>
+        <h2 class="font-heading text-4xl md:text-5xl font-black text-navy-900 mb-5 leading-[1.08]">
+          Lancaster's Most<br><span class="text-gradient-heat">Trusted</span> HVAC Team
+        </h2>
+        <p class="text-slate-500 text-lg leading-relaxed mb-10">
+          For over 15 years, Rodgers HVAC has been the company Lancaster families call when comfort matters most. We're not a call center — we're your neighbors.
+        </p>
+
+        <div class="space-y-7">
+          <div class="flex gap-4 items-start">
+            <div class="w-11 h-11 rounded-xl bg-heat-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg style="width:20px;height:20px" class="text-heat-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-navy-900 mb-1">Upfront Pricing — No Surprises</h4>
+              <p class="text-slate-500 text-sm leading-relaxed">We quote the full job before a single wrench is turned. The price you're given is exactly the price you pay.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="w-11 h-11 rounded-xl bg-cool-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg style="width:20px;height:20px" class="text-cool-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-navy-900 mb-1">Certified, Background-Checked Technicians</h4>
+              <p class="text-slate-500 text-sm leading-relaxed">Every tech is NATE certified, drug-tested, and background-checked. You'll always know who's coming to your home.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="w-11 h-11 rounded-xl bg-green-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg style="width:20px;height:20px" class="text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-navy-900 mb-1">All Major Brands Serviced</h4>
+              <p class="text-slate-500 text-sm leading-relaxed">Carrier, Trane, Lennox, Bryant, Rheem, York — we service them all. Factory-authorized parts, warranties honored.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="w-11 h-11 rounded-xl bg-purple-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg style="width:20px;height:20px" class="text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-navy-900 mb-1">0% Financing for 18 Months</h4>
+              <p class="text-slate-500 text-sm leading-relaxed">Flexible financing on qualifying new system installs. Don't let budget stand between you and year-round comfort.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Credential cards grid -->
+      <div class="grid grid-cols-2 gap-4 fade-up delay-2">
+        <div class="lift bg-navy-900 rounded-2xl p-6 text-center">
+          <div class="font-heading text-5xl font-black text-heat-500 mb-1">A+</div>
+          <div class="text-white font-semibold text-sm mb-1">BBB Rating</div>
+          <div class="text-white/40 text-xs">Better Business Bureau</div>
+        </div>
+        <div class="lift bg-navy-900 rounded-2xl p-6 text-center">
+          <div class="font-heading text-2xl font-black text-cool-400 mb-1">NATE</div>
+          <div class="text-white font-semibold text-sm mb-1">Certified</div>
+          <div class="text-white/40 text-xs">North American Technician Excellence</div>
+        </div>
+        <div class="lift bg-gradient-to-br from-heat-500 to-orange-700 rounded-2xl p-6 text-center">
+          <div class="text-white font-heading font-black text-xl mb-1">100%</div>
+          <div class="text-white/90 font-semibold text-sm mb-0.5">Satisfaction</div>
+          <div class="text-white/70 text-xs">Guaranteed</div>
+        </div>
+        <div class="lift bg-cool-500 rounded-2xl p-6 text-center">
+          <div class="text-white font-heading font-black text-base mb-1">PA Licensed</div>
+          <div class="text-white/90 font-semibold text-sm mb-0.5">State Certified</div>
+          <div class="text-white/70 text-xs">#PA-0087342</div>
+        </div>
+        <!-- Stars row — full width -->
+        <div class="lift bg-navy-900 rounded-2xl p-6 text-center col-span-2">
+          <div class="flex justify-center gap-1 mb-2">
+            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="text-white font-bold font-heading text-lg mb-0.5">4.9 / 5.0 Stars</div>
+          <div class="text-white/40 text-xs">Based on 312 verified Google reviews</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TESTIMONIALS
+============================================================ -->
+<section id="testimonials" class="py-24 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+    <div class="text-center mb-16 fade-up">
+      <div class="section-label justify-center">
+        <span class="flame-line"></span>
+        Customer Reviews
+        <span class="flame-line"></span>
+      </div>
+      <h2 class="font-heading text-4xl md:text-5xl font-black text-navy-900 mb-3">What Lancaster Families Say</h2>
+      <p class="text-slate-500 text-lg">Real reviews from real homeowners across Lancaster County.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Testimonial 1 -->
+      <div class="lift bg-white rounded-2xl p-8 shadow-sm border border-slate-100 relative quote-mark fade-up">
+        <div class="flex gap-1 mb-4">
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="text-slate-600 text-sm leading-relaxed mb-6">"Our furnace died at 11pm on a Friday in January. Rodgers had a tech at our door by 1am and fixed it in under an hour. I cannot recommend them enough — absolute lifesavers for our family."</p>
+        <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+          <div class="w-10 h-10 rounded-full bg-navy-900 flex items-center justify-center text-white font-bold font-heading text-sm flex-shrink-0">MB</div>
+          <div>
+            <div class="font-heading font-bold text-navy-900 text-sm">Michelle B.</div>
+            <div class="text-slate-400 text-xs">Lititz, PA · Google Review</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 — dark featured -->
+      <div class="lift bg-navy-900 rounded-2xl p-8 shadow-xl relative overflow-hidden quote-mark fade-up delay-1">
+        <div class="absolute -top-8 -right-8 w-32 h-32 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(249,115,22,0.2), transparent 70%);"></div>
+        <div class="flex gap-1 mb-4">
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="text-white/80 text-sm leading-relaxed mb-6 relative z-10">"Got 4 quotes for a new AC unit. Rodgers was mid-range on price but their tech actually walked me through exactly what I needed and why. Went with them — best decision. Professional, clean, on time."</p>
+        <div class="flex items-center gap-3 pt-4 border-t border-white/10 relative z-10">
+          <div class="w-10 h-10 rounded-full bg-heat-500 flex items-center justify-center text-white font-bold font-heading text-sm flex-shrink-0">TK</div>
+          <div>
+            <div class="font-heading font-bold text-white text-sm">Tom K.</div>
+            <div class="text-white/40 text-xs">Lancaster, PA · Google Review</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="lift bg-white rounded-2xl p-8 shadow-sm border border-slate-100 relative quote-mark fade-up delay-2">
+        <div class="flex gap-1 mb-4">
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="text-slate-600 text-sm leading-relaxed mb-6">"Signed up for their maintenance plan 3 years ago. Never had an emergency since. They caught a cracked heat exchanger during a tune-up that could have been dangerous. Worth every penny, every year."</p>
+        <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+          <div class="w-10 h-10 rounded-full bg-cool-500 flex items-center justify-center text-white font-bold font-heading text-sm flex-shrink-0">SR</div>
+          <div>
+            <div class="font-heading font-bold text-navy-900 text-sm">Sandra R.</div>
+            <div class="text-slate-400 text-xs">Manheim, PA · Google Review</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SERVICE AREAS
+============================================================ -->
+<section id="areas" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+    <div class="text-center mb-12 fade-up">
+      <div class="section-label justify-center">
+        <span class="flame-line"></span>
+        Where We Work
+        <span class="flame-line"></span>
+      </div>
+      <h2 class="font-heading text-4xl md:text-5xl font-black text-navy-900 mb-4">Serving Lancaster County &amp; Beyond</h2>
+      <p class="text-slate-500 text-lg max-w-xl mx-auto">Headquartered in Lancaster, PA. We cover homes and businesses throughout the county and surrounding communities.</p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto fade-up delay-1">
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Lancaster, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Lititz, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Manheim, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Ephrata, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Columbia, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Elizabethtown, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Mount Joy, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Millersville, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Quarryville, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Strasburg, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Willow Street, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Bird in Hand, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Leola, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">New Holland, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Denver, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Akron, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Intercourse, PA</span>
+      <span class="bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 text-sm font-medium px-4 py-2 rounded-full transition-colors border border-slate-200 cursor-default">Paradise, PA</span>
+    </div>
+
+    <p class="text-center text-slate-400 text-sm mt-8 fade-up delay-2">
+      Don't see your town?
+      <a href="tel:+17175550199" class="text-heat-500 font-semibold hover:underline">Call us — we may still cover it.</a>
+    </p>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CONTACT / CTA
+============================================================ -->
+<section id="contact" class="py-24 bg-navy-900 relative overflow-hidden">
+
+  <!-- Top accent line -->
+  <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-heat-500 to-transparent opacity-60"></div>
+
+  <!-- Background dot grid -->
+  <div class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 38px 38px;"></div>
+
+  <!-- Ambient glows -->
+  <div class="absolute top-0 left-1/4 w-[480px] h-[480px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(249,115,22,0.08), transparent 70%);"></div>
+  <div class="absolute bottom-0 right-1/4 w-[480px] h-[480px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(14,165,233,0.07), transparent 70%);"></div>
+
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+      <!-- Left: Copy -->
+      <div class="fade-up">
+        <div class="inline-flex items-center gap-2 bg-heat-500/15 border border-heat-500/25 rounded-full px-4 py-2 mb-8">
+          <svg style="width:16px;height:16px" class="text-heat-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span class="text-heat-300 text-sm font-medium">Limited Spring Slots — Book Now</span>
+        </div>
+
+        <h2 class="font-heading font-black text-white mb-5 leading-[1.06]" style="font-size: clamp(2rem, 5vw, 3.5rem);">
+          Ready for a<br><span class="text-gradient-heat">Free Estimate?</span>
+        </h2>
+        <p class="text-white/55 text-lg mb-10 leading-relaxed max-w-lg">
+          Fill out the form and we'll call you back within 2 hours during business hours. For emergencies, call us directly — any time, day or night.
+        </p>
+
+        <div class="space-y-5 mb-10">
+          <a href="tel:+17175550199" class="flex items-center gap-4 group">
+            <div class="w-12 h-12 rounded-xl bg-heat-500/15 border border-heat-500/25 flex items-center justify-center group-hover:bg-heat-500/25 transition-colors flex-shrink-0">
+              <svg style="width:20px;height:20px" class="text-heat-400" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div>
+              <div class="text-white/40 text-[11px] uppercase tracking-[0.15em] font-semibold">Call or Text</div>
+              <div class="text-white font-bold font-heading text-lg">(717) 555-0199</div>
+            </div>
+          </a>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-cool-500/15 border border-cool-500/25 flex items-center justify-center flex-shrink-0">
+              <svg style="width:20px;height:20px" class="text-cool-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <div class="text-white/40 text-[11px] uppercase tracking-[0.15em] font-semibold">Email</div>
+              <div class="text-white font-bold font-heading">service@rodgershvac.com</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-white/[0.07] border border-white/[0.12] flex items-center justify-center flex-shrink-0">
+              <svg style="width:20px;height:20px" class="text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <div class="text-white/40 text-[11px] uppercase tracking-[0.15em] font-semibold">Office</div>
+              <div class="text-white font-bold font-heading">Lancaster, PA 17601</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hours -->
+        <div class="bg-white/[0.05] border border-white/[0.08] rounded-2xl p-5">
+          <h4 class="font-heading font-bold text-white text-sm mb-3 uppercase tracking-wider">Business Hours</h4>
+          <div class="space-y-2">
+            <div class="flex justify-between text-sm">
+              <span class="text-white/55">Monday – Friday</span>
+              <span class="text-white font-medium">7:00 AM – 7:00 PM</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-white/55">Saturday</span>
+              <span class="text-white font-medium">8:00 AM – 5:00 PM</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-white/55">Sunday</span>
+              <span class="text-white font-medium">Emergency Only</span>
+            </div>
+            <div class="mt-3 pt-3 border-t border-white/[0.08] flex justify-between text-sm">
+              <span class="text-heat-400 font-semibold">Emergency Line</span>
+              <span class="text-heat-400 font-semibold">24/7/365</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="bg-white/[0.05] border border-white/[0.1] rounded-3xl p-8 backdrop-blur-sm fade-up delay-2">
+        <h3 class="font-heading text-2xl font-bold text-white mb-1">Schedule Your Free Estimate</h3>
+        <p class="text-white/40 text-sm mb-7">We'll respond within 2 business hours.</p>
+
+        <!-- Success state (shown after submit) -->
+        <div id="estimate-success" class="hidden mb-5 rounded-xl border border-green-500/30 bg-green-500/10 p-4 flex items-start gap-3" role="alert">
+          <svg class="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div>
+            <p class="font-heading font-bold text-green-300 text-sm mb-0.5">Request received — thank you!</p>
+            <p class="text-green-400/80 text-xs">We'll call or email you back within 2 business hours. For emergencies call (717) 555-0199.</p>
+          </div>
+        </div>
+
+        <!-- Error state (shown on failure) -->
+        <div id="estimate-error" class="hidden mb-5 rounded-xl border border-red-500/30 bg-red-500/10 p-4 flex items-start gap-3" role="alert">
+          <svg class="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div>
+            <p class="font-heading font-bold text-red-300 text-sm mb-0.5">Submission failed</p>
+            <p id="estimate-error-msg" class="text-red-400/80 text-xs">Something went wrong. Please try again or call (717) 555-0199 directly.</p>
+          </div>
+        </div>
+
+        <form id="lead-form" class="space-y-4" novalidate>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-white/50 text-[11px] font-semibold uppercase tracking-wider mb-2">First Name</label>
+              <input id="inp-first" name="first_name" type="text" placeholder="John" autocomplete="given-name" class="w-full bg-white/[0.08] border border-white/[0.15] rounded-xl px-4 py-3 text-white placeholder-white/25 text-sm" style="color:white">
+            </div>
+            <div>
+              <label class="block text-white/50 text-[11px] font-semibold uppercase tracking-wider mb-2">Last Name</label>
+              <input id="inp-last" name="last_name" type="text" placeholder="Smith" autocomplete="family-name" class="w-full bg-white/[0.08] border border-white/[0.15] rounded-xl px-4 py-3 text-white placeholder-white/25 text-sm" style="color:white">
+            </div>
+          </div>
+          <div>
+            <label class="block text-white/50 text-[11px] font-semibold uppercase tracking-wider mb-2">Email Address</label>
+            <input id="inp-email" name="email" type="email" placeholder="jane@example.com" autocomplete="email" class="w-full bg-white/[0.08] border border-white/[0.15] rounded-xl px-4 py-3 text-white placeholder-white/25 text-sm" style="color:white">
+          </div>
+          <div>
+            <label class="block text-white/50 text-[11px] font-semibold uppercase tracking-wider mb-2">Phone Number</label>
+            <input id="inp-phone" name="phone" type="tel" placeholder="(717) 000-0000" autocomplete="tel" class="w-full bg-white/[0.08] border border-white/[0.15] rounded-xl px-4 py-3 text-white placeholder-white/25 text-sm" style="color:white">
+          </div>
+          <div>
+            <label class="block text-white/50 text-[11px] font-semibold uppercase tracking-wider mb-2">Service Needed</label>
+            <select id="inp-service" name="service_needed" class="w-full bg-white/[0.08] border border-white/[0.15] rounded-xl px-4 py-3 text-sm appearance-none" style="color:rgba(255,255,255,0.7); background-color: rgba(255,255,255,0.08);">
+              <option value="" style="background:#0A1628; color:#fff;">Select a service...</option>
+              <option value="Heating Repair" style="background:#0A1628; color:#fff;">Heating Repair</option>
+              <option value="AC Repair / Installation" style="background:#0A1628; color:#fff;">AC Repair / Installation</option>
+              <option value="Maintenance Plan" style="background:#0A1628; color:#fff;">Maintenance Plan</option>
+              <option value="New System Installation" style="background:#0A1628; color:#fff;">New System Installation</option>
+              <option value="Emergency Service" style="background:#0A1628; color:#fff;">Emergency Service</option>
+              <option value="Other" style="background:#0A1628; color:#fff;">Other / Not Sure</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-white/50 text-[11px] font-semibold uppercase tracking-wider mb-2">Message <span class="text-white/25 font-normal normal-case">(optional)</span></label>
+            <textarea id="inp-message" name="message" rows="3" placeholder="Tell us about your HVAC issue or any questions..." class="w-full bg-white/[0.08] border border-white/[0.15] rounded-xl px-4 py-3 placeholder-white/25 text-sm resize-none" style="color:rgba(255,255,255,0.8);"></textarea>
+          </div>
+          <button id="estimate-btn" type="submit" class="w-full bg-heat-500 hover:bg-heat-600 text-white font-bold font-heading text-base py-4 rounded-xl transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+            <svg id="estimate-btn-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span id="estimate-btn-label">Request My Free Estimate</span>
+          </button>
+          <p class="text-white/25 text-xs text-center">No spam. We'll call you back within 2 business hours.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="bg-navy-950 border-t border-white/[0.06] pt-14 pb-8">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+      <!-- Brand col -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <svg width="38" height="38" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lgFoot" x1="4" y1="2" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F97316"/>
+                <stop offset="60%" stop-color="#C2410C"/>
+                <stop offset="100%" stop-color="#0F172A"/>
+              </linearGradient>
+            </defs>
+            <path d="M23 2L41 12.5V33.5L23 44L5 33.5V12.5L23 2Z" fill="url(#lgFoot)"/>
+            <path d="M23 29C23 29 17.5 23.5 17.5 19C17.5 15.5 19.8 13 23 12C23 12 20.5 16 23 18.5C23 18.5 25.5 15 27.5 13.5C27.5 13.5 28.5 18 26 21.5C26 21.5 28.5 19 30 16.5C30 16.5 30 25 23 29Z" fill="white"/>
+            <line x1="17" y1="35" x2="29" y2="35" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="20" y1="32" x2="20" y2="38" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="26" y1="32" x2="26" y2="38" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="17" cy="35" r="1.5" fill="#38BDF8"/>
+            <circle cx="29" cy="35" r="1.5" fill="#38BDF8"/>
+          </svg>
+          <div class="leading-none">
+            <div class="font-heading font-black text-white text-[17px] tracking-tight">RODGERS</div>
+            <div class="font-heading text-heat-400 text-[10px] font-bold tracking-[0.22em]">HVAC</div>
+          </div>
+        </div>
+        <p class="text-white/35 text-sm leading-relaxed mb-4">Heating &amp; Cooling Lancaster, PA trusts. Licensed, insured, NATE certified. Est. 2009.</p>
+        <div class="flex gap-3">
+          <!-- Facebook placeholder -->
+          <a href="#" class="w-8 h-8 rounded-lg bg-white/[0.07] hover:bg-white/[0.14] flex items-center justify-center transition-colors" aria-label="Facebook">
+            <svg class="w-4 h-4 text-white/50" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <!-- Google placeholder -->
+          <a href="#" class="w-8 h-8 rounded-lg bg-white/[0.07] hover:bg-white/[0.14] flex items-center justify-center transition-colors" aria-label="Google Reviews">
+            <svg class="w-4 h-4 text-white/50" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7l5-8v4h4l-5 8z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services col -->
+      <div>
+        <h4 class="font-heading font-bold text-white text-xs mb-5 uppercase tracking-[0.15em]">Services</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#services" class="text-white/40 hover:text-white text-sm transition-colors">Heating Repair</a></li>
+          <li><a href="#services" class="text-white/40 hover:text-white text-sm transition-colors">AC Installation</a></li>
+          <li><a href="#services" class="text-white/40 hover:text-white text-sm transition-colors">Maintenance Plans</a></li>
+          <li><a href="#services" class="text-white/40 hover:text-white text-sm transition-colors">Emergency Service</a></li>
+          <li><a href="#services" class="text-white/40 hover:text-white text-sm transition-colors">Ductless Mini-Splits</a></li>
+          <li><a href="#services" class="text-white/40 hover:text-white text-sm transition-colors">Heat Pumps</a></li>
+        </ul>
+      </div>
+
+      <!-- Areas col -->
+      <div>
+        <h4 class="font-heading font-bold text-white text-xs mb-5 uppercase tracking-[0.15em]">Service Areas</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#areas" class="text-white/40 hover:text-white text-sm transition-colors">Lancaster, PA</a></li>
+          <li><a href="#areas" class="text-white/40 hover:text-white text-sm transition-colors">Lititz, PA</a></li>
+          <li><a href="#areas" class="text-white/40 hover:text-white text-sm transition-colors">Manheim, PA</a></li>
+          <li><a href="#areas" class="text-white/40 hover:text-white text-sm transition-colors">Ephrata, PA</a></li>
+          <li><a href="#areas" class="text-white/40 hover:text-white text-sm transition-colors">Elizabethtown, PA</a></li>
+          <li><a href="#areas" class="text-white/40 hover:text-white text-sm transition-colors">+ 12 more areas</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact col -->
+      <div>
+        <h4 class="font-heading font-bold text-white text-xs mb-5 uppercase tracking-[0.15em]">Contact</h4>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-heat-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            <span class="text-white/45 text-sm">(717) 555-0199</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-cool-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span class="text-white/45 text-sm">service@rodgershvac.com</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-white/30 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div>
+              <div class="text-white/45 text-sm">Mon–Fri: 7am–7pm</div>
+              <div class="text-white/45 text-sm">Sat: 8am–5pm</div>
+            </div>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-heat-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span class="text-heat-400 text-sm font-semibold">Emergency: 24/7</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/[0.07] pt-7 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-white/25 text-xs">© 2024 Rodgers HVAC. All rights reserved. · Lancaster, PA · PA License #PA-0087342</p>
+      <div class="flex gap-6">
+        <a href="#" class="text-white/25 hover:text-white/55 text-xs transition-colors">Privacy Policy</a>
+        <a href="#" class="text-white/25 hover:text-white/55 text-xs transition-colors">Terms of Service</a>
+        <a href="#" class="text-white/25 hover:text-white/55 text-xs transition-colors">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     SCRIPTS
+============================================================ -->
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Nav shadow on scroll
+  const nav = document.getElementById('site-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('nav-scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // Fade-up intersection observer
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+</script>
+
+<script>
+document.getElementById('lead-form').addEventListener('submit', async function (e) {
+  e.preventDefault();
+
+  const firstName = document.querySelector('[name="first_name"]').value.trim();
+  const lastName = document.querySelector('[name="last_name"]').value.trim();
+
+  const payload = {
+    name: `${firstName} ${lastName}`.trim(),
+    email: document.querySelector('[name="email"]').value.trim(),
+    phone: document.querySelector('[name="phone"]').value.trim(),
+    service_type: document.querySelector('[name="service_needed"]').value.trim(),
+    urgency: document.querySelector('[name="urgency"]:checked')?.value || '',
+    message: document.querySelector('[name="message"]').value.trim()
+  };
+
+  try {
+    const response = await fetch('YOUR_N8N_WEBHOOK_URL', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    alert('Thank you, we will be in touch shortly.');
+    this.reset();
+  } catch (error) {
+    console.error('Webhook submit failed:', error);
+    alert('Something went wrong, please try again.');
+  }
+});
+</script>
+
+</body>
+</html>
